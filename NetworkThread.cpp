@@ -114,11 +114,11 @@ void QNetworkThread::onReadyRead()
             responseText = jsonResponse.object()["delta"].toObject()["text"].toString();
         else if(m_jsonMsg["model"].toString().contains("qwen2:0.5b") || m_jsonMsg["model"].toString().contains("llama") || m_jsonMsg["model"].toString().contains("gemma"))//开源模型
             responseText = jsonResponse.object()["message"].toObject()["content"].toString();
-        else if (m_jsonMsg["model"].toString().contains("deepseek"))
+        /*else if (m_jsonMsg["model"].toString().contains("deepseek"))
         {
             //responseText = responseText.remove("<think>");
             responseText = jsonResponse.object()["message"].toObject()["content"].toString();
-        }
+        }*/
         else//默认为openai
             responseText = jsonResponse.object()["choices"].toArray()[0].toObject()["delta"].toObject()["content"].toString();
         if (responseText.isNull()|| responseText.isEmpty())
