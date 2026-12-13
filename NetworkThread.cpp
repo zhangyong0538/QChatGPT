@@ -38,6 +38,7 @@ void QNetworkThread::initJsonMsg(QString strModel)
     //m_jsonMsg["stop"] = QJsonValue();  // Represents 'null' in JSON
     m_jsonMsg["temperature"] = 0.1;
     m_jsonMsg["stream"] = true;
+    m_jsonMsg["think"] = false;
 }
 
 void QNetworkThread::setAppKey(QString strKey,QString strUrl,QString strModel)
@@ -119,6 +120,8 @@ void QNetworkThread::onReadyRead()
             //responseText = responseText.remove("<think>");
             responseText = jsonResponse.object()["message"].toObject()["content"].toString();
         }*/
+        else if(m_request.url().toString().contains("cicitong.top"))
+            responseText = jsonResponse.object()["message"].toObject()["content"].toString();
         else//默认为openai
             responseText = jsonResponse.object()["choices"].toArray()[0].toObject()["delta"].toObject()["content"].toString();
         if (responseText.isNull()|| responseText.isEmpty())
